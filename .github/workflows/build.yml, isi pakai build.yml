@@ -12,7 +12,7 @@ jobs:
           distribution: temurin
           java-version: '25'
       - name: Buka zip
-        run: unzip -o GlutonyEvent.zip
+        run: unzip -o "$(ls GlutonyEvent*.zip | sort -V | tail -n 1)"
       - name: Build
         run: mvn -B clean package -f GlutonyEvent/pom.xml
       - uses: actions/upload-artifact@v6
